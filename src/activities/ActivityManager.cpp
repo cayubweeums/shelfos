@@ -32,9 +32,11 @@
 #include "reader/RemoteTurnGate.h"
 #include "settings/OpdsServerListActivity.h"
 #include "settings/SettingsListActivity.h"
+#include "settings/ShelfSettingsActivity.h"
 #include "util/BmpViewerActivity.h"
 #include "util/FrontlightPanelActivity.h"
 #include "util/FullScreenMessageActivity.h"
+#include "util/ShelfConfig.h"
 
 static portMUX_TYPE activityManagerSpinlock = portMUX_INITIALIZER_UNLOCKED;
 
@@ -331,6 +333,19 @@ void ActivityManager::goToBrowser() {
   } else {
     replaceActivity(std::make_unique<OpdsServerListActivity>(renderer, mappedInput, true));
   }
+}
+
+void ActivityManager::goToShelf() {
+  const auto& servers = OPDS_STORE.getServers();
+  const auto it = std::find_if(servers.begin(), servers.end(),
+                               [](const auto& server) { return server.name == ShelfConfig::kOpdsServerName; });
+  if (it != servers.end()) {
+    // Reuses OpdsBookBrowserActivity so font / UI style follow CrossPoint Settings.
+    replaceActivity(std::make_unique<OpdsBookBrowserActivity>(renderer, mappedInput, *it));
+    return;
+  }
+  // No Shelf OPDS entry yet — collect URL + Basic auth first.
+  replaceActivity(std::make_unique<ShelfSettingsActivity>(renderer, mappedInput));
 }
 
 void ActivityManager::goToPlugins() {

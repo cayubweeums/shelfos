@@ -19,7 +19,8 @@
 #include "FirmwareFlasher.h"
 
 namespace {
-constexpr char latestReleaseUrl[] = "https://api.github.com/repos/crosspoint-reader/crosspoint-reader/releases/latest";
+// SHELFos: never point at upstream CrossPoint — that would overwrite our fork.
+constexpr char latestReleaseUrl[] = "https://api.github.com/repos/cayubweeums/shelfos/releases/latest";
 }  // namespace
 
 OtaUpdater::OtaUpdaterError OtaUpdater::checkForUpdate() {
