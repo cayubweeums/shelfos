@@ -34,9 +34,9 @@
 #include "settings/SettingsListActivity.h"
 #include "settings/ShelfSettingsActivity.h"
 #include "util/BmpViewerActivity.h"
-#include "util/ShelfConfig.h"
 #include "util/FrontlightPanelActivity.h"
 #include "util/FullScreenMessageActivity.h"
+#include "util/ShelfConfig.h"
 
 static portMUX_TYPE activityManagerSpinlock = portMUX_INITIALIZER_UNLOCKED;
 

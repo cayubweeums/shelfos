@@ -14,8 +14,7 @@ TEST(ShelfConfig, NormalizeAddsHttpWhenMissing) {
 
 TEST(ShelfConfig, OpdsCatalogUrlAppendsPath) {
   EXPECT_EQ(ShelfConfig::opdsCatalogUrl("https://shelf.example"), "https://shelf.example/api/v1/opds");
-  EXPECT_EQ(ShelfConfig::opdsCatalogUrl("https://shelf.example/api/v1/opds"),
-            "https://shelf.example/api/v1/opds");
+  EXPECT_EQ(ShelfConfig::opdsCatalogUrl("https://shelf.example/api/v1/opds"), "https://shelf.example/api/v1/opds");
 }
 
 TEST(ShelfConfig, EmptyStaysEmpty) {

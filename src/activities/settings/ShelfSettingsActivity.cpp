@@ -21,8 +21,8 @@ constexpr int IDX_USERNAME = 1;
 constexpr int IDX_PASSWORD = 2;
 constexpr int IDX_APPLY = 3;
 
-constexpr StrId menuNames[ShelfSettingsActivity::MENU_ITEMS] = {
-    StrId::STR_SHELF_SERVER_URL, StrId::STR_USERNAME, StrId::STR_PASSWORD, StrId::STR_SHELF_APPLY};
+constexpr StrId menuNames[ShelfSettingsActivity::MENU_ITEMS] = {StrId::STR_SHELF_SERVER_URL, StrId::STR_USERNAME,
+                                                                StrId::STR_PASSWORD, StrId::STR_SHELF_APPLY};
 
 const OpdsServer* findShelfOpdsServer() {
   const auto& servers = OPDS_STORE.getServers();
@@ -126,32 +126,29 @@ void ShelfSettingsActivity::activateIndex(const int index) {
   app.clearTapFlash();
   if (index == IDX_SERVER_URL) {
     const std::string prefill = draftBaseUrl_.empty() ? "https://" : draftBaseUrl_;
-    startActivityForResult(
-        std::make_unique<KeyboardEntryActivity>(renderer, mappedInput, tr(STR_SHELF_SERVER_URL), prefill, 128,
-                                                InputType::Url),
-        [this](const ActivityResult& result) {
-          if (result.isCancelled) return;
-          const auto& kb = std::get<KeyboardResult>(result.data);
-          const std::string text = (kb.text == "https://" || kb.text == "http://") ? "" : kb.text;
-          draftBaseUrl_ = ShelfConfig::normalizeBaseUrl(text);
-        });
+    startActivityForResult(std::make_unique<KeyboardEntryActivity>(renderer, mappedInput, tr(STR_SHELF_SERVER_URL),
+                                                                   prefill, 128, InputType::Url),
+                           [this](const ActivityResult& result) {
+                             if (result.isCancelled) return;
+                             const auto& kb = std::get<KeyboardResult>(result.data);
+                             const std::string text = (kb.text == "https://" || kb.text == "http://") ? "" : kb.text;
+                             draftBaseUrl_ = ShelfConfig::normalizeBaseUrl(text);
+                           });
   } else if (index == IDX_USERNAME) {
-    startActivityForResult(
-        std::make_unique<KeyboardEntryActivity>(renderer, mappedInput, tr(STR_USERNAME), draftUsername_, 64,
-                                                InputType::Text),
-        [this](const ActivityResult& result) {
-          if (result.isCancelled) return;
-          draftUsername_ = std::get<KeyboardResult>(result.data).text;
-        });
+    startActivityForResult(std::make_unique<KeyboardEntryActivity>(renderer, mappedInput, tr(STR_USERNAME),
+                                                                   draftUsername_, 64, InputType::Text),
+                           [this](const ActivityResult& result) {
+                             if (result.isCancelled) return;
+                             draftUsername_ = std::get<KeyboardResult>(result.data).text;
+                           });
   } else if (index == IDX_PASSWORD) {
-    startActivityForResult(
-        std::make_unique<KeyboardEntryActivity>(renderer, mappedInput, tr(STR_PASSWORD), draftPassword_, 64,
-                                                InputType::Password),
-        [this](const ActivityResult& result) {
-          if (result.isCancelled) return;
-          draftPassword_ = std::get<KeyboardResult>(result.data).text;
-          draftPasswordSet_ = true;
-        });
+    startActivityForResult(std::make_unique<KeyboardEntryActivity>(renderer, mappedInput, tr(STR_PASSWORD),
+                                                                   draftPassword_, 64, InputType::Password),
+                           [this](const ActivityResult& result) {
+                             if (result.isCancelled) return;
+                             draftPassword_ = std::get<KeyboardResult>(result.data).text;
+                             draftPasswordSet_ = true;
+                           });
   } else if (index == IDX_APPLY) {
     applyConfig();
   }
