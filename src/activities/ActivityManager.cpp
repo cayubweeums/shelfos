@@ -337,12 +337,12 @@ void ActivityManager::goToBrowser() {
 
 void ActivityManager::goToShelf() {
   const auto& servers = OPDS_STORE.getServers();
-  for (const auto& server : servers) {
-    if (server.name == ShelfConfig::kOpdsServerName) {
-      // Reuses OpdsBookBrowserActivity so font / UI style follow CrossPoint Settings.
-      replaceActivity(std::make_unique<OpdsBookBrowserActivity>(renderer, mappedInput, server));
-      return;
-    }
+  const auto it = std::find_if(servers.begin(), servers.end(),
+                               [](const auto& server) { return server.name == ShelfConfig::kOpdsServerName; });
+  if (it != servers.end()) {
+    // Reuses OpdsBookBrowserActivity so font / UI style follow CrossPoint Settings.
+    replaceActivity(std::make_unique<OpdsBookBrowserActivity>(renderer, mappedInput, *it));
+    return;
   }
   // No Shelf OPDS entry yet — collect URL + Basic auth first.
   replaceActivity(std::make_unique<ShelfSettingsActivity>(renderer, mappedInput));
