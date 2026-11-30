@@ -20,6 +20,7 @@ enum class SettingAction {
   CustomiseStatusBar,
   ClockSettings,
   KOReaderSync,
+  Shelf,
   OPDSBrowser,
   Network,
   Bluetooth,

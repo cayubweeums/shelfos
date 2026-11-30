@@ -148,7 +148,9 @@ void CrossPointWebServerActivity::onNetworkModeSelected(const NetworkMode mode) 
   }
 
   const char* modeName = "Join Network";
-  if (mode == NetworkMode::CONNECT_CALIBRE) {
+  if (mode == NetworkMode::SHELF) {
+    modeName = "Shelf";
+  } else if (mode == NetworkMode::CONNECT_CALIBRE) {
     modeName = "Connect to Calibre";
   } else if (mode == NetworkMode::CREATE_HOTSPOT) {
     modeName = "Create Hotspot";
@@ -161,14 +163,18 @@ void CrossPointWebServerActivity::onNetworkModeSelected(const NetworkMode mode) 
   }
   LOG_DBG("WEBACT", "Network mode selected: %s", modeName);
 
-  // The OPDS browser joins Wi-Fi itself. Wi-Fi is still on if the user backed
-  // out of Join Network; turn it off so onExit does not restart to Home.
-  if (mode == NetworkMode::OPDS_BROWSER) {
+  // Shelf and OPDS browsers join Wi-Fi themselves. Wi-Fi is still on if the
+  // user backed out of Join Network; turn it off so onExit does not restart.
+  if (mode == NetworkMode::SHELF || mode == NetworkMode::OPDS_BROWSER) {
     if (WiFi.getMode() != WIFI_MODE_NULL) {
       WiFi.disconnect(false);
       WiFi.mode(WIFI_OFF);
     }
-    activityManager.goToBrowser();
+    if (mode == NetworkMode::SHELF) {
+      activityManager.goToShelf();
+    } else {
+      activityManager.goToBrowser();
+    }
     return;
   }
 
